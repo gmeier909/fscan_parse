@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}项目列表 - Fscan Parse{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>📁 项目列表</h1>
+        <a href="{{ url_for('projects.create_project') }}" class="btn btn-primary">+ 新建项目</a>
+    </div>
+
+    {% if projects %}
+    <div class="project-grid">
+        {% for p in projects %}
+        <a href="{{ url_for('projects.project_detail', project_id=p.id) }}" class="project-card">
+            <h3>📁 {{ p.name }}</h3>
+            {% if p.description %}<p>{{ p.description[:80] }}{% if p.description|length > 80 %}...{% endif %}</p>{% endif %}
+            <div class="meta">
+                <span>📊 {{ result_counts[p.id] if p.id in result_counts else 0 }} 条结果</span>
+                <span>📤 {{ upload_counts[p.id] if p.id in upload_counts else 0 }} 次上传</span>
+                <span>🕐 {{ p.updated_at.strftime('%m-%d %H:%M') if p.updated_at else '-' }}</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-state-icon">📂</div>
+        <h3>暂无项目</h3>
+        <p>创建你的第一个项目，开始解析扫描结果</p>
+        <a href="{{ url_for('projects.create_project') }}" class="btn btn-primary mt-4">创建项目</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

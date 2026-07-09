@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}全部项目 - Fscan Parse{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>📁 全部项目</h1>
+    </div>
+
+    {% if projects %}
+    <div class="card">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>项目名</th>
+                        <th>所有者</th>
+                        <th>结果数</th>
+                        <th>创建时间</th>
+                        <th>更新时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in projects %}
+                    <tr>
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.name }}</td>
+                        <td>{{ p.owner.username }}</td>
+                        <td>{{ p.scan_results.count() }}</td>
+                        <td class="text-muted text-sm">{{ p.created_at.strftime('%Y-%m-%d %H:%M') if p.created_at else '-' }}</td>
+                        <td class="text-muted text-sm">{{ p.updated_at.strftime('%Y-%m-%d %H:%M') if p.updated_at else '-' }}</td>
+                        <td>
+                            <a href="{{ url_for('projects.project_detail', project_id=p.id) }}" class="btn btn-outline btn-sm">查看</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h3>暂无项目</h3>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

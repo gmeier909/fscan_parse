@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}资源管理器 - {{ project.name }}{% endblock %}
+{% block content %}
+<div class="explorer-layout">
+    <!-- 左侧导航栏 -->
+    <aside class="explorer-sidebar">
+        <h3>📂 分类导航</h3>
+        {% for cat_name, cat_data in categories.items() %}
+        {% set icon_map = {
+            'open_port': '🔌',
+            'ms17_010': '💀',
+            'doublepulsar': '⚠️',
+            'smbghost': '👻',
+            'web_title': '🌐',
+            'host_info': '🖥️',
+            'net_info': '🔗',
+        } %}
+        <div class="sidebar-item" data-category="{{ cat_name }}" onclick="loadCategory('{{ cat_name }}')">
+            <span>{{ icon_map.get(cat_name, '📋') }}
+                {% if cat_name == 'open_port' %}开放端口
+                {% elif cat_name == 'ms17_010' %}MS17-010
+                {% elif cat_name == 'doublepulsar' %}DoublePulsar
+                {% elif cat_name == 'smbghost' %}SmbGhost
+                {% elif cat_name == 'web_title' %}网站标题
+                {% elif cat_name == 'host_info' %}主机信息
+                {% elif cat_name == 'net_info' %}网卡信息
+                {% elif 'cred' in cat_name %}{{ cat_name | replace('_cred','') | upper }} 凭据
+                {% else %}{{ cat_name }}
+                {% endif %}
+            </span>
+            <span class="count">{{ cat_data|length }}</span>
+        </div>
+        {% endfor %}
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="explorer-main" id="explorer-main">
+        <div class="empty-state">
+            <div class="empty-state-icon">👈</div>
+            <h3>选择一个分类</h3>
+            <p>从左侧导航栏选择要查看的数据分类</p>
+        </div>
+    </main>
+</div>
+
+<!-- 备用数据 (所有分类的完整数据) -->
+<script>
+// 所有分类数据序列化到页面
+window._allCategories = {{ all_data_json | safe }};
+window._projectId = {{ project.id }};
+window._categoryNames = {{ category_names | safe }};
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/explorer.js') }}"></script>
+{% endblock %}

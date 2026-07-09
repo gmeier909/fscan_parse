@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}创建用户 - Fscan Parse{% endblock %}
+{% block content %}
+<div class="container" style="max-width:500px;margin-top:40px;">
+    <div class="card">
+        <div class="card-header">创建新用户</div>
+        <form method="POST">
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" name="username" class="form-control" placeholder="至少3个字符" required autofocus minlength="3">
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" name="password" class="form-control" placeholder="至少6个字符" required minlength="6">
+            </div>
+            <div class="form-group">
+                <label>角色</label>
+                <select name="role" class="form-control">
+                    <option value="user">普通用户</option>
+                    <option value="admin">管理员</option>
+                </select>
+            </div>
+            <div class="flex gap-2">
+                <button type="submit" class="btn btn-primary">创建</button>
+                <a href="{{ url_for('admin.user_list') }}" class="btn btn-outline">返回</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}登录 - Fscan Parse{% endblock %}
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card">
+        <h1>🔍 Fscan Parse</h1>
+        <p class="subtitle">内网扫描结果分析平台</p>
+        <form method="POST">
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" name="username" class="form-control" placeholder="请输入用户名" required autofocus>
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" name="password" class="form-control" placeholder="请输入密码" required>
+            </div>
+            <div class="form-group flex items-center gap-2" style="margin-bottom:24px;">
+                <input type="checkbox" name="remember" id="remember" value="1">
+                <label for="remember" style="margin:0;cursor:pointer;">记住我</label>
+            </div>
+            <button type="submit" class="btn btn-primary">登录</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

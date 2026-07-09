@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}控制面板 - {{ project.name }}{% endblock %}
+{% block content %}
+<div class="container-fluid">
+    <div class="flex justify-between items-center mb-4" style="padding:0 24px;">
+        <div>
+            <h1 style="font-size:1.4em;">🧩 {{ project.name }} — 控制面板</h1>
+            <p class="text-muted text-sm">{{ total_results }} 条结果 · {{ categories|length }} 个分类</p>
+        </div>
+        <div class="flex gap-2">
+            <a href="{{ url_for('projects.explorer', project_id=project.id) }}" class="btn btn-outline btn-sm">切换到模式二</a>
+            <a href="{{ url_for('projects.project_detail', project_id=project.id) }}" class="btn btn-outline btn-sm">← 返回</a>
+        </div>
+    </div>
+
+    {% if categories %}
+    <div class="dashboard-grid" style="padding:0 24px;">
+        {% for cat_name, cat_data in categories.items() %}
+        {% set color_class = cat_colors.get(cat_name, 'card-blue') %}
+        <div class="category-card {{ color_class }}">
+            <div class="category-card-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                <h3>
+                    {% if cat_name == 'open_port' %}🔌 开放端口
+                    {% elif cat_name == 'ms17_010' %}💀 MS17-010
+                    {% elif cat_name == 'doublepulsar' %}⚠️ DoublePulsar
+                    {% elif cat_name == 'smbghost' %}👻 SmbGhost
+                    {% elif cat_name == 'web_title' %}🌐 网站标题
+                    {% elif cat_name == 'host_info' %}🖥️ 主机信息
+                    {% elif cat_name == 'net_info' %}🔗 网卡信息
+                    {% elif 'cred' in cat_name %}🔑 {{ cat_name | replace('_cred','') | upper }} 凭据
+                    {% else %}📋 {{ cat_name }}
+                    {% endif %}
+                </h3>
+                <span class="badge">{{ cat_data|length }}</span>
+            </div>
+            <div class="category-card-body">
+                {% for item in cat_data %}
+                <div class="item-row">
+                    {% if cat_name == 'open_port' %}
+                    <span class="text-accent">{{ item.ip }}</span>
+                    <span>:{{ item.port }}</span>
+                    {% elif cat_name == 'web_title' %}
+                    <span class="text-accent text-sm" style="word-break:break-all;">{{ item.url }}</span>
+                    <span class="text-muted text-sm">{{ item.title or '无标题' }}</span>
+                    {% elif cat_name == 'net_info' %}
+                    <span class="text-accent">{{ item.ip }}</span>
+                    <span class="text-muted text-sm">{{ item.interfaces|join(', ') }}</span>
+                    {% elif cat_name == 'host_info' %}
+                    <span class="text-accent">{{ item.ip }}</span>
+                    <span>{{ item.hostname }}</span>
+                    <span class="text-muted text-sm">{{ item.os }}</span>
+                    {% elif 'cred' in cat_name %}
+                    <span class="text-accent">{{ item.ip }}</span>
+                    <span>{{ item.username }}:{{ item.password }}</span>
+                    {% else %}
+                    <span class="text-accent">{{ item.ip }}</span>
+                    <span class="text-muted text-sm">{{ item.get('desc', item.get('os_version', '')) }}</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-state-icon">📭</div>
+        <h3>暂无解析数据</h3>
+        <p>请先上传扫描结果文件或粘贴文本</p>
+        <a href="{{ url_for('projects.upload', project_id=project.id) }}" class="btn btn-primary mt-4">上传数据</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

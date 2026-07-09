@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} - Fscan Parse{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1>📁 {{ project.name }}</h1>
+            {% if project.description %}<p class="text-muted text-sm">{{ project.description }}</p>{% endif %}
+        </div>
+        <div class="flex gap-2">
+            <form method="POST" action="{{ url_for('projects.delete_project', project_id=project.id) }}" onsubmit="return confirm('确定删除此项目？所有数据将被永久删除。')">
+                <button type="submit" class="btn btn-danger btn-sm">删除</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 统计 -->
+    <div class="stats-row">
+        <div class="stat-item">
+            <div class="stat-num">{{ total_results }}</div>
+            <div class="stat-label">总结果数</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">{{ total_hosts }}</div>
+            <div class="stat-label">独立主机</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">{{ upload_count }}</div>
+            <div class="stat-label">上传次数</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">{{ categories|length }}</div>
+            <div class="stat-label">分类数</div>
+        </div>
+    </div>
+
+    <!-- 操作区 -->
+    <div class="card mt-4">
+        <div class="card-header">选择查看模式</div>
+        <p class="text-muted text-sm mb-4">项目已包含 <strong>{{ total_results }}</strong> 条扫描结果，共 <strong>{{ categories|length }}</strong> 个分类</p>
+
+        <div class="mode-cards">
+            <a href="{{ url_for('projects.dashboard', project_id=project.id) }}" class="mode-card">
+                <div class="mode-icon">🧩</div>
+                <h3>模式一：控制面板</h3>
+                <p>全屏分类卡片网格，一览所有数据。按类别分块显示，支持滚动浏览。</p>
+            </a>
+            <a href="{{ url_for('projects.explorer', project_id=project.id) }}" class="mode-card">
+                <div class="mode-icon">📂</div>
+                <h3>模式二：资源管理器</h3>
+                <p>左侧导航栏动态分类，点击切换查看详情。支持复制IP、一键复制全部、前往网站。</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- 上传按钮 -->
+    <div class="mt-6">
+        <a href="{{ url_for('projects.upload', project_id=project.id) }}" class="btn btn-primary">📤 上传扫描结果</a>
+    </div>
+</div>
+{% endblock %}

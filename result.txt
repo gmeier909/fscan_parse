@@ -1,0 +1,218 @@
+192.168.5.26:135 open
+192.168.5.26:139 open
+192.168.5.26:445 open
+192.168.5.26:5985 open
+192.168.5.26:9001 open
+192.168.5.26:34562 open
+192.168.5.26:47001 open
+192.168.5.26:49152 open
+192.168.5.26:49153 open
+192.168.5.26:49155 open
+192.168.5.26:49154 open
+192.168.5.26:49156 open
+192.168.5.26:49157 open
+192.168.5.26:49158 open
+NetInfo:
+[*]192.168.5.26
+   [->]MDC-2
+   [->]10.10.10.2
+   [->]192.168.5.25
+   [->]192.168.5.26
+   [->]192.168.5.27
+   [->]192.168.5.28
+   [->]192.168.5.29
+[*] 192.168.5.26         WORKGROUP\MDC-2             Windows Server 2012 R2 Standard 9600
+[*] WebTitle:http://192.168.5.26:47001 code:404 len:315    title:Not Found
+[*] WebTitle:http://192.168.5.26:5985  code:404 len:315    title:Not Found
+192.168.5.28:445 open
+192.168.5.12:135 open
+192.168.5.1:80 open
+192.168.5.11:135 open
+192.168.5.3:80 open
+192.168.5.27:445 open
+192.168.5.15:139 open
+192.168.5.25:139 open
+192.168.5.225:80 open
+192.168.5.1:135 open
+192.168.5.1:139 open
+192.168.5.11:445 open
+192.168.5.222:80 open
+192.168.5.15:80 open
+192.168.5.22:139 open
+192.168.5.3:1433 open
+192.168.5.12:80 open
+192.168.5.24:445 open
+192.168.5.20:445 open
+192.168.5.26:445 open
+192.168.5.225:135 open
+192.168.5.25:445 open
+192.168.5.22:135 open
+192.168.5.221:80 open
+192.168.5.15:445 open
+192.168.5.22:445 open
+192.168.5.222:135 open
+192.168.5.29:139 open
+192.168.5.23:445 open
+192.168.5.20:135 open
+192.168.5.21:445 open
+192.168.5.24:139 open
+192.168.5.21:139 open
+192.168.5.12:3306 open
+192.168.5.27:139 open
+192.168.5.23:139 open
+192.168.5.11:80 open
+192.168.5.23:135 open
+192.168.5.12:445 open
+192.168.5.3:445 open
+192.168.5.28:139 open
+192.168.5.26:139 open
+192.168.5.3:135 open
+192.168.5.1:445 open
+192.168.5.11:3306 open
+192.168.5.20:139 open
+192.168.5.28:135 open
+192.168.5.221:445 open
+192.168.5.26:135 open
+192.168.5.29:135 open
+192.168.5.25:135 open
+192.168.5.24:135 open
+192.168.5.187:445 open
+192.168.5.27:135 open
+192.168.5.187:135 open
+192.168.5.222:445 open
+192.168.5.21:135 open
+192.168.5.15:135 open
+192.168.5.29:445 open
+192.168.5.225:445 open
+192.168.5.200:443 open
+192.168.5.221:135 open
+192.168.5.254:80 open
+192.168.5.254:443 open
+192.168.5.12:8002 open
+192.168.5.222:8989 open
+192.168.5.221:8989 open
+192.168.5.20:9001 open
+192.168.5.187:8989 open
+192.168.5.21:9001 open
+192.168.5.23:9001 open
+192.168.5.22:9001 open
+192.168.5.25:9001 open
+192.168.5.24:9001 open
+192.168.5.28:9001 open
+192.168.5.26:9001 open
+192.168.5.27:9001 open
+192.168.5.29:9001 open
+[+] 192.168.5.11	MS17-010	(Windows Server 2008 R2 Standard 7601 Service Pack 1)
+[+] 192.168.5.11 has DOUBLEPULSAR SMB IMPLANT
+NetInfo:
+[*]192.168.5.11
+   [->]XmamDB-1
+   [->]172.16.11.188
+   [->]192.168.5.11
+[+] 192.168.5.187 CVE-2020-0796 SmbGhost Vulnerable
+NetInfo:
+[*]192.168.5.27
+   [->]MDC-2
+   [->]10.10.10.2
+   [->]192.168.5.25
+   [->]192.168.5.27
+   [->]192.168.5.29
+   [->]192.168.5.26
+   [->]192.168.5.28
+NetInfo:
+[*]192.168.5.187
+   [->]Render-1
+   [->]172.16.11.41
+   [->]192.168.5.187
+NetInfo:
+[*]192.168.5.225
+   [->]JoveR_1
+   [->]172.16.11.45
+   [->]192.168.5.225
+[+] 192.168.5.15	MS17-010	(Windows Server 2008 R2 Standard 7601 Service Pack 1)
+[*] 192.168.5.24         WORKGROUP\MDC-1             Windows Server 2012 R2 Standard 9600
+NetInfo:
+[*]192.168.5.221
+   [->]McTransf-4
+   [->]172.16.11.82
+   [->]192.168.5.221
+[*] 192.168.5.15         WORKGROUP\XMAMAPP           Windows Server 2008 R2 Standard 7601 Service Pack 1
+NetInfo:
+[*]192.168.5.25
+   [->]MDC-2
+   [->]10.10.10.2
+   [->]192.168.5.25
+   [->]192.168.5.27
+   [->]192.168.5.29
+   [->]192.168.5.26
+   [->]192.168.5.28
+[*] 192.168.5.26         WORKGROUP\MDC-2             Windows Server 2012 R2 Standard 9600
+[*] 192.168.5.22         WORKGROUP\MDC-1             Windows Server 2012 R2 Standard 9600
+[*] 192.168.5.23         WORKGROUP\MDC-1             Windows Server 2012 R2 Standard 9600
+[*] 192.168.5.29         WORKGROUP\MDC-2             Windows Server 2012 R2 Standard 9600
+[*] 192.168.5.21         WORKGROUP\MDC-1             Windows Server 2012 R2 Standard 9600
+[*] 192.168.5.27         WORKGROUP\MDC-2             Windows Server 2012 R2 Standard 9600
+[*] 192.168.5.25         WORKGROUP\MDC-2             Windows Server 2012 R2 Standard 9600
+NetInfo:
+[*]192.168.5.28
+   [->]MDC-2
+   [->]10.10.10.2
+   [->]192.168.5.25
+   [->]192.168.5.27
+   [->]192.168.5.29
+   [->]192.168.5.26
+   [->]192.168.5.28
+NetInfo:
+[*]192.168.5.26
+   [->]MDC-2
+   [->]10.10.10.2
+   [->]192.168.5.25
+   [->]192.168.5.27
+   [->]192.168.5.29
+   [->]192.168.5.26
+   [->]192.168.5.28
+NetInfo:
+[*]192.168.5.222
+   [->]McTransf-3
+   [->]172.16.11.81
+   [->]192.168.5.222
+[*] WebTitle:http://192.168.5.187:8989 code:200 len:2580   title:None
+[*] 192.168.5.28         WORKGROUP\MDC-2             Windows Server 2012 R2 Standard 9600
+[*] WebTitle:http://192.168.5.221:8989 code:200 len:2580   title:None
+[*] WebTitle:http://192.168.5.222:8989 code:200 len:2580   title:None
+NetInfo:
+[*]192.168.5.29
+   [->]MDC-2
+   [->]10.10.10.2
+   [->]192.168.5.25
+   [->]192.168.5.27
+   [->]192.168.5.29
+   [->]192.168.5.26
+   [->]192.168.5.28
+[*] 192.168.5.20         WORKGROUP\MDC-1             Windows Server 2012 R2 Standard 9600
+[+] mysql:192.168.5.11:3306:root 
+[*] WebTitle:https://192.168.5.200     code:200 len:2609   title:Web User Login
+NetInfo:
+[*]192.168.5.1
+   [->]EditDB-1
+   [->]10.10.0.1
+   [->]192.168.5.1
+[*] WebTitle:http://192.168.5.221      code:200 len:701    title:IIS Windows Server
+[*] WebTitle:http://192.168.5.222      code:200 len:701    title:IIS Windows Server
+[+] 192.168.5.1	MS17-010	(Windows Server 2008 R2 Standard 7601 Service Pack 1)
+[*] WebTitle:http://192.168.5.15       code:200 len:4      title:IIS7
+[*] WebTitle:http://192.168.5.225      code:200 len:701    title:IIS Windows Server
+[*] WebTitle:http://192.168.5.11       code:200 len:7      title:XMAM HD
+[+] 192.168.5.3	MS17-010	(Windows Server 2008 R2 Standard 7601 Service Pack 1)
+NetInfo:
+[*]192.168.5.3
+   [->]EditDB-2
+   [->]10.10.0.2
+   [->]192.168.5.2
+   [->]192.168.5.3
+[*] WebTitle:http://192.168.5.254      code:301 len:8363   title:None
+[*] 192.168.5.1          WORKGROUP\EDITDB-1          Windows Server 2008 R2 Standard 7601 Service Pack 1
+[*] WebTitle:https://192.168.5.254     code:301 len:8363   title:None
+[*] WebTitle:https://192.168.5.254/view/login.html?redirect=http://192.168.5.254 code:200 len:8363   title:None
+[*] WebTitle:https://192.168.5.254/view/login.html code:200 len:8363   title:None
+[+] mssql:192.168.5.3:1433:sa sa

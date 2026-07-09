@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code 工程框架 — 完整流程指南</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --yellow: #d2991d;
+    --red: #f85149;
+    --purple: #a371f7;
+    --orange: #d18616;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+  h1 {
+    font-size: 2em;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+  }
+  h1 small { font-size: 0.5em; color: var(--muted); font-weight: normal; }
+  h2 {
+    font-size: 1.4em;
+    margin-top: 40px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    color: var(--accent);
+  }
+  h3 { font-size: 1.1em; margin: 24px 0 10px; color: var(--purple); }
+  p { margin: 8px 0; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  code {
+    background: var(--surface);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    overflow-x: auto;
+    font-size: 0.85em;
+    margin: 12px 0;
+  }
+  pre code { background: none; padding: 0; border: none; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 16px 0;
+  }
+  .card.green  { border-left: 4px solid var(--green); }
+  .card.blue   { border-left: 4px solid var(--accent); }
+  .card.yellow { border-left: 4px solid var(--yellow); }
+  .card.red    { border-left: 4px solid var(--red); }
+  .card.purple { border-left: 4px solid var(--purple); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.9em;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  th { background: var(--surface); color: var(--accent); font-weight: 600; }
+  tr:hover { background: rgba(88,166,255,0.04); }
+
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 12px 0;
+  }
+  .flow-num {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 1em;
+  }
+  .flow-body { flex: 1; padding-top: 4px; }
+  .flow-body strong { display: block; margin-bottom: 2px; }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+  .tag-green  { background: rgba(63,185,80,0.15); color: var(--green); }
+  .tag-blue   { background: rgba(88,166,255,0.15); color: var(--accent); }
+  .tag-yellow { background: rgba(210,153,29,0.15); color: var(--yellow); }
+  .tag-red    { background: rgba(248,81,73,0.15); color: var(--red); }
+  .tag-purple { background: rgba(163,113,247,0.15); color: var(--purple); }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .toc li { margin: 6px 0; }
+
+  .note {
+    background: rgba(88,166,255,0.08);
+    border: 1px solid rgba(88,166,255,0.25);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 0.9em;
+  }
+  .warn {
+    background: rgba(210,153,29,0.08);
+    border: 1px solid rgba(210,153,29,0.25);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 0.9em;
+  }
+</style>
+</head>
+<body>
+
+<h1>🚀 Claude Code 工程框架 <small>v1.0</small></h1>
+<p style="color:var(--muted);font-size:1.1em;">
+  一个自驱动的 AI 编程驾驶舱 — 覆盖启动→开发→审查→验证→提交的完整生命周期
+</p>
+
+<!-- ====== TOC ====== -->
+<nav class="toc" style="margin-top:24px;">
+  <strong>📑 目录</strong>
+  <ol>
+    <li><a href="#arch">架构总览</a></li>
+    <li><a href="#lifecycle">会话生命周期</a></li>
+    <li><a href="#quickstart">快速开始（"继续"）</a></li>
+    <li><a href="#devloop">开发循环</a></li>
+    <li><a href="#rules">6 条铁律</a></li>
+    <li><a href="#completion">完成收尾</a></li>
+    <li><a href="#hooks">Hooks 系统</a></li>
+    <li><a href="#goals">/goal 模板</a></li>
+    <li><a href="#files">文件结构</a></li>
+    <li><a href="#datasheet">速查表</a></li>
+  </ol>
+</nav>
+
+<hr class="divider">
+
+<!-- ====== 1. 架构 ====== -->
+<h2 id="arch">1. 架构总览</h2>
+
+<p>框架由 <strong>5 个层次</strong> 组成，每一层各司其职：</p>
+
+<div class="card blue">
+  <table>
+    <tr><th style="width:100px">层次</th><th>文件</th><th>职责</th></tr>
+    <tr>
+      <td><span class="tag tag-blue">指令层</span></td>
+      <td><code>CLAUDE.md</code></td>
+      <td>系统提示词：铁律、流程、模板 — 每次会话自动加载</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-green">钩子层</span></td>
+      <td><code>.claude/settings.local.json</code></td>
+      <td>生命周期钩子：启动初始化、停止记录</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-yellow">脚本层</span></td>
+      <td><code>init.ps1</code></td>
+      <td>环境初始化：检测项目类型 → 装依赖 → 构建 → 测试</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-purple">状态层</span></td>
+      <td><code>.claude/claude-progress.md</code> + <code>feature_list.json</code></td>
+      <td>持久化进度：做了什么、接下来做什么、风险是什么</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-red">质量层</span></td>
+      <td><code>.claude/agents/</code> + <code>rules.md</code> + <code>clean-state-checklist.md</code></td>
+      <td>质量保障：代码审查、测试、规则参考、收尾检查</td>
+    </tr>
+  </table>
+</div>
+
+<div class="note">
+  <strong>核心设计原则：</strong>主会话只管决策和协调，具体执行交给子 Agent（不占主上下文）。
+</div>
+
+<!-- ====== 2. 生命周期 ====== -->
+<h2 id="lifecycle">2. 会话生命周期</h2>
+
+<div class="flow-step">
+  <div class="flow-num">1</div>
+  <div class="flow-body">
+    <strong>启动 SessionStart Hook</strong>
+    <code>settings.local.json</code> → 执行 <code>init.ps1</code>，自动检测项目类型（Node/Python/Go），安装依赖、构建、测试。
+  </div>
+</div>
+
+<div class="flow-step">
+  <div class="flow-num">2</div>
+  <div class="flow-body">
+    <strong>CLAUDE.md 加载为系统提示词</strong>
+    6 条铁律 + 开发流程 + /goal 模板全部进入上下文。
+  </div>
+</div>
+
+<div class="flow-step">
+  <div class="flow-num">3</div>
+  <div class="flow-body">
+    <strong>你说"继续"</strong>
+    子 Agent 读取进度文件 + 功能列表 + git log，返回 ≤5 行摘要。
+  </div>
+</div>
+
+<div class="flow-step">
+  <div class="flow-num">4</div>
+  <div class="flow-body">
+    <strong>开发循环</strong>
+    编码 → 测试（test-writer agent）→ 审查（code-reviewer agent），同功能内可并行。
+  </div>
+</div>
+
+<div class="flow-step">
+  <div class="flow-num">5</div>
+  <div class="flow-body">
+    <strong>完成收尾</strong>
+    子 Agent 执行：build → test → 检查清单 → 更新进度 → git commit。
+  </div>
+</div>
+
+<div class="flow-step">
+  <div class="flow-num">6</div>
+  <div class="flow-body">
+    <strong>会话结束 Stop Hook</strong>
+    自动追加时间戳到 <code>claude-progress.md</code>。
+  </div>
+</div>
+
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 180'%3E%3Crect width='800' height='180' fill='%230d1117'/%3E%3Cg font-family='system-ui,sans-serif' font-size='12' fill='%23c9d1d9'%3E%3Crect x='20' y='50' width='110' height='36' rx='18' fill='%23161b22' stroke='%2330363d'/%3E%3Ctext x='75' y='73' text-anchor='middle' fill='%2358a6ff'%3ESessionStart%3C/text%3E%3Ctext x='75' y='105' text-anchor='middle' font-size='10' fill='%238b949e'%3Einit.ps1%3C/text%3E%3Cline x1='130' y1='68' x2='165' y2='68' stroke='%2330363d' stroke-width='1.5' marker-end='url(%23arrow)'/%3E%3Crect x='170' y='50' width='95' height='36' rx='18' fill='%23161b22' stroke='%2330363d'/%3E%3Ctext x='217' y='73' text-anchor='middle' fill='%233fb950'%3E环境就绪%3C/text%3E%3Cline x1='265' y1='68' x2='300' y2='68' stroke='%2330363d' stroke-width='1.5' marker-end='url(%23arrow)'/%3E%3Crect x='305' y='50' width='60' height='36' rx='18' fill='%23161b22' stroke='%2330363d'/%3E%3Ctext x='335' y='73' text-anchor='middle'%3E继续%3C/text%3E%3Cline x1='365' y1='68' x2='400' y2='68' stroke='%2330363d' stroke-width='1.5' marker-end='url(%23arrow)'/%3E%3Crect x='405' y='50' width='110' height='36' rx='18' fill='%23161b22' stroke='%2330363d'/%3E%3Ctext x='460' y='73' text-anchor='middle' fill='%23a371f7'%3E子Agent读进度%3C/text%3E%3Cline x1='515' y1='68' x2='550' y2='68' stroke='%2330363d' stroke-width='1.5' marker-end='url(%23arrow)'/%3E%3Crect x='555' y='50' width='65' height='36' rx='18' fill='%23161b22' stroke='%2330363d'/%3E%3Ctext x='587' y='73' text-anchor='middle' fill='%23d2991d'%3E开发%3C/text%3E%3Cline x1='620' y1='68' x2='655' y2='68' stroke='%2330363d' stroke-width='1.5' marker-end='url(%23arrow)'/%3E%3Crect x='660' y='50' width='50' height='36' rx='18' fill='%23161b22' stroke='%2330363d'/%3E%3Ctext x='685' y='73' text-anchor='middle' fill='%233fb950'%3E提交%3C/text%3E%3Ctext x='75' y='145' text-anchor='middle' font-size='10' fill='%238b949e'%3EHook触发%3C/text%3E%3Ctext x='217' y='145' text-anchor='middle' font-size='10' fill='%238b949e'%3E依赖+构建+测试%3C/text%3E%3Ctext x='335' y='145' text-anchor='middle' font-size='10' fill='%238b949e'%3E用户输入%3C/text%3E%3Ctext x='460' y='145' text-anchor='middle' font-size='10' fill='%238b949e'%3Eprogress+feature_list%3C/text%3E%3Ctext x='587' y='145' text-anchor='middle' font-size='10' fill='%238b949e'%3E编码/测试/审查%3C/text%3E%3Ctext x='685' y='145' text-anchor='middle' font-size='10' fill='%238b949e'%3Egit commit%3C/text%3E%3C/g%3E%3Cdefs%3E%3Cmarker id='arrow' markerWidth='8' markerHeight='6' refX='8' refY='3' orient='auto'%3E%3Cpath d='M0,0 L8,3 L0,6 Z' fill='%2330363d'/%3E%3C/marker%3E%3C/defs%3E%3C/svg%3E" style="width:100%;max-width:800px;display:block;margin:16px auto;" alt="Session Lifecycle">
+
+<!-- ====== 3. 快速开始 ====== -->
+<h2 id="quickstart">3. 快速开始（"继续"）</h2>
+
+<div class="card green">
+  <h3 style="margin-top:0;">启动子 Agent 的标准流程</h3>
+  <p>新会话只需说 <strong>"继续"</strong> 或 <strong>"做下一个功能"</strong>，CLAUE.md 会指示启动一个子 Agent：</p>
+  <ol>
+    <li>读取 <code>.claude/claude-progress.md</code></li>
+    <li>读取 <code>.claude/feature_list.json</code></li>
+    <li>执行 <code>git log --oneline -5</code></li>
+    <li>如未 <code>git init</code> 则初始化</li>
+    <li>返回 <strong>≤5 行</strong>：进度 | 下一个 todo | 最近提交 | 风险</li>
+  </ol>
+</div>
+
+<div class="note">
+  <strong>设计意图：</strong>你不用翻文件回忆做到哪了，一句话就能续上。子 Agent 独立运行，不占主上下文。
+</div>
+
+<!-- ====== 4. 开发循环 ====== -->
+<h2 id="devloop">4. 开发循环</h2>
+
+<div class="card purple">
+  <h3 style="margin-top:0;">任务队列规则</h3>
+  <p><code>feature_list.json</code> 同一时间 <strong>只有一个</strong> 功能处于 <code>in_progress</code> 状态。防止上下文切换导致半成品。</p>
+</div>
+
+<div class="card blue">
+  <h3 style="margin-top:0;">子 Agent 并行策略</h3>
+  <p>同一功能内的 <strong>编码 / 测试 / 审查 / 文档</strong> 可以同时跑：</p>
+  <pre><code># 代码审查
+Agent(agentType=".claude/agents/code-reviewer.md", prompt="审查 xxx 文件")
+
+# 写测试
+Agent(agentType=".claude/agents/test-writer.md", prompt="为 xxx 写测试")
+
+# 大任务
+Workflow pipeline → 子 Agent 隔离实现细节</code></pre>
+</div>
+
+<h3>两个专用 Agent</h3>
+
+<table>
+  <tr>
+    <th>Agent</th>
+    <th>文件</th>
+    <th>审查维度</th>
+    <th>输出格式</th>
+  </tr>
+  <tr>
+    <td><span class="tag tag-red">code-reviewer</span></td>
+    <td><code>.claude/agents/code-reviewer.md</code></td>
+    <td>Bug → 安全 → 性能 → 简洁</td>
+    <td><code>[严重度] [类型] 文件:行号 — 描述 + 修复建议</code></td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-green">test-writer</span></td>
+    <td><code>.claude/agents/test-writer.md</code></td>
+    <td>先复现 → 测炸的场景 → 独立 → 快</td>
+    <td>测试代码 + 一句话说明测了什么</td>
+  </tr>
+</table>
+
+<!-- ====== 5. 6条铁律 ====== -->
+<h2 id="rules">5. 6 条铁律</h2>
+
+<table>
+  <tr><th style="width:40px">#</th><th>规则</th><th>一句话</th><th>反面案例</th></tr>
+  <tr>
+    <td>1</td><td>先读再写</td>
+    <td>动文件前先读，照搬已有模式</td>
+    <td style="color:var(--red)">没读文件就改，引入不兼容的写法</td>
+  </tr>
+  <tr>
+    <td>2</td><td>先想再敲</td>
+    <td>列计划再动手，不懂就问</td>
+    <td style="color:var(--red)">闷头写一小时方向就是错的</td>
+  </tr>
+  <tr>
+    <td>3</td><td>极简</td>
+    <td>只写当前需要的最少代码</td>
+    <td style="color:var(--red)">"万一以后要用"就加了一堆接口</td>
+  </tr>
+  <tr>
+    <td>4</td><td>精准</td>
+    <td>不改无关文件，不顺手格式化</td>
+    <td style="color:var(--red)">3 行改动埋在 300 行格式化里</td>
+  </tr>
+  <tr>
+    <td>5</td><td>验证</td>
+    <td>build+test 通过才算完</td>
+    <td style="color:var(--red)">"觉得能跑"但实际一跑就崩</td>
+  </tr>
+  <tr>
+    <td>6</td><td>登记</td>
+    <td>犯错后追加到末尾错误记录</td>
+    <td style="color:var(--red)">同一个坑踩两次</td>
+  </tr>
+</table>
+
+<div class="note">
+  <strong>复杂判断时</strong>，子 Agent 会按需查阅 <code>.claude/rules.md</code>，里面有 10 条详细规则 + 「常见翻车模式」对照表。
+</div>
+
+<!-- ====== 6. 完成收尾 ====== -->
+<h2 id="completion">6. 完成收尾</h2>
+
+<div class="card green">
+  <h3 style="margin-top:0;">功能做完后的 5 步验收（子 Agent 自动执行）</h3>
+
+  <div class="flow-step">
+    <div class="flow-num" style="background:var(--green)">①</div>
+    <div class="flow-body"><strong>构建通过</strong>无错误编译</div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-num" style="background:var(--green)">②</div>
+    <div class="flow-body"><strong>测试通过</strong>新旧测试全部通过</div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-num" style="background:var(--green)">③</div>
+    <div class="flow-body"><strong>检查清单</strong>逐条对照 <code>.claude/clean-state-checklist.md</code></div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-num" style="background:var(--green)">④</div>
+    <div class="flow-body"><strong>更新状态</strong>进度 + feature_list.json</div>
+  </div>
+  <div class="flow-step">
+    <div class="flow-num" style="background:var(--green)">⑤</div>
+    <div class="flow-body"><strong>Git 提交</strong><code>git add -A && git commit -m '[id] 摘要'</code></div>
+  </div>
+</div>
+
+<div class="warn">
+  <strong>⚠️ 注意：</strong>框架只执行 <code>git commit</code>，<strong>不会自动 git push</strong>。如需自动推送，可在完成流程或 Stop hook 中添加 <code>git push</code>。
+</div>
+
+<h3>收尾检查清单（clean-state-checklist.md）</h3>
+
+<table>
+  <tr><th>检查项</th><th>说明</th></tr>
+  <tr><td>✅ 构建通过</td><td>无错误编译/构建</td></tr>
+  <tr><td>✅ 测试通过</td><td>新旧测试全部通过</td></tr>
+  <tr><td>✅ 无垃圾代码</td><td>无 debug 日志、注释掉的旧代码</td></tr>
+  <tr><td>✅ diff 干净</td><td>只改了目标文件，无顺手格式化</td></tr>
+  <tr><td>✅ 进度已更新</td><td>claude-progress.md</td></tr>
+  <tr><td>✅ 功能状态已更新</td><td>feature_list.json</td></tr>
+  <tr><td>✅ 新错误已登记</td><td>CLAUDE.md 错误记录区</td></tr>
+</table>
+
+<!-- ====== 7. Hooks ====== -->
+<h2 id="hooks">7. Hooks 系统</h2>
+
+<div class="card yellow">
+  <h3 style="margin-top:0;">两个生命周期钩子</h3>
+  <table>
+    <tr>
+      <th>Hook</th>
+      <th>触发时机</th>
+      <th>执行内容</th>
+    </tr>
+    <tr>
+      <td><code>SessionStart</code></td>
+      <td>每次会话开始</td>
+      <td><code>powershell -File init.ps1</code> → 环境初始化</td>
+    </tr>
+    <tr>
+      <td><code>Stop</code></td>
+      <td>每次会话结束</td>
+      <td>追加时间戳到 <code>claude-progress.md</code></td>
+    </tr>
+  </table>
+</div>
+
+<h3>init.ps1 支持的项目类型</h3>
+
+<table>
+  <tr><th>检测文件</th><th>项目类型</th><th>执行步骤</th></tr>
+  <tr>
+    <td><code>package.json</code></td>
+    <td><span class="tag tag-blue">Node.js</span></td>
+    <td>npm install → npm run build → npm test</td>
+  </tr>
+  <tr>
+    <td><code>requirements.txt</code> / <code>pyproject.toml</code></td>
+    <td><span class="tag tag-yellow">Python</span></td>
+    <td>pip install → pytest</td>
+  </tr>
+  <tr>
+    <td><code>go.mod</code></td>
+    <td><span class="tag tag-purple">Go</span></td>
+    <td>go mod download → go build ./...</td>
+  </tr>
+</table>
+
+<!-- ====== 8. /goal ====== -->
+<h2 id="goals">8. /goal 模板</h2>
+
+<div class="card blue">
+  <h3 style="margin-top:0;">4 个预置快捷指令</h3>
+  <table>
+    <tr><th>指令</th><th>作用</th><th>完整流程</th></tr>
+    <tr>
+      <td><code>/goal 实现下一个功能</code></td>
+      <td>按完整流程开发</td>
+      <td>规划 → 实现 → 测试 → 审查 → 验证 → 提交</td>
+    </tr>
+    <tr>
+      <td><code>/goal 审查最近提交</code></td>
+      <td>用 code-reviewer 审最近 commit</td>
+      <td>读取 diff → 4 维度审查 → 输出报告</td>
+    </tr>
+    <tr>
+      <td><code>/goal 补测试</code></td>
+      <td>为所有 passing 功能补测试</td>
+      <td>遍历功能 → test-writer 补测 → 验证</td>
+    </tr>
+    <tr>
+      <td><code>/goal 修复 blocked 项</code></td>
+      <td>逐个排查阻塞</td>
+      <td>定位阻塞原因 → 修复 → 解除标记</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ====== 9. 文件结构 ====== -->
+<h2 id="files">9. 文件结构</h2>
+
+<pre><code>project/
+├── CLAUDE.md                          ← 核心指令（自动加载为系统提示词）
+├── init.ps1                           ← PowerShell 启动脚本
+│
+└── .claude/
+    ├── settings.local.json            ← 权限 + Hooks 配置
+    ├── claude-progress.md             ← 驾驶舱进度（持久化）
+    ├── feature_list.json              ← 功能任务队列
+    ├── rules.md                       ← 详细规则（10条 + 翻车模式表）
+    ├── clean-state-checklist.md       ← 收尾检查清单
+    │
+    └── agents/
+        ├── code-reviewer.md           ← 代码审查 Agent
+        └── test-writer.md             ← 测试编写 Agent</code></pre>
+
+<!-- ====== 10. 速查表 ====== -->
+<h2 id="datasheet">10. 速查表</h2>
+
+<div class="card red">
+  <h3 style="margin-top:0;">常用命令速查</h3>
+  <table>
+    <tr><th>场景</th><th>你说什么</th><th>会发生什么</th></tr>
+    <tr>
+      <td>新会话恢复</td><td><code>继续</code></td>
+      <td>子 Agent 读进度 → 返回摘要</td>
+    </tr>
+    <tr>
+      <td>开始新功能</td><td><code>做下一个功能</code></td>
+      <td>读 feature_list.json → 开发 → 审查 → 提交</td>
+    </tr>
+    <tr>
+      <td>完整流程</td><td><code>/goal 实现下一个功能</code></td>
+      <td>规划→实现→测试→审查→验证→提交 全自动</td>
+    </tr>
+    <tr>
+      <td>代码审查</td><td><code>/goal 审查最近提交</code></td>
+      <td>code-reviewer Agent 4 维度审查</td>
+    </tr>
+    <tr>
+      <td>补充测试</td><td><code>/goal 补测试</code></td>
+      <td>test-writer Agent 批量补测</td>
+    </tr>
+    <tr>
+      <td>排查阻塞</td><td><code>/goal 修复 blocked 项</code></td>
+      <td>逐个定位 → 修复 → 解除</td>
+    </tr>
+  </table>
+</div>
+
+<div class="warn">
+  <strong>🔴 注意：git push</strong><br>
+  框架自动执行 <code>git commit</code>，但 <strong>不会 git push</strong>。<br>
+  如需自动推送，在 Stop hook 中添加：
+  <pre><code>"command": "powershell -Command \"git push\""</code></pre>
+</div>
+
+<hr class="divider">
+
+<footer style="text-align:center;color:var(--muted);font-size:0.85em;margin-top:40px;">
+  <p>Claude Code 工程框架 · 自驱动 AI 编程驾驶舱</p>
+  <p>复制此目录到新项目 → 启动 Claude Code → 说"继续"</p>
+</footer>
+
+</body>
+</html>
