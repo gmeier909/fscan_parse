@@ -67,7 +67,7 @@
                 {% elif cat_name == 'host_info' %}
                 <div class="dash-item">
                     <div><span class="dash-ip" onclick="dashCopy('{{ item.ip }}')" title="点击复制 IP">{{ item.ip }}</span> <span class="dash-hostname">{{ item.hostname }}</span></div>
-                    <span class="dash-os text-muted">{{ item.os }}</span>
+                    <span class="dash-os text-muted">{{ item.os_version }}</span>
                 </div>
 
                 {% elif cat_name == 'net_info' %}

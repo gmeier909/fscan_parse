@@ -198,7 +198,7 @@ def _parse_credentials(text: str):
     """
     items = []
     for m in re.finditer(
-        r"^\[\+\]\s+(\w+):(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}):(\d+):(\S+)(?:\s+(.*?))?\s*$",
+        r"^\[\+\]\s+(\w+):(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}):(\d+):(\S+)(?:[ \t]+(.*?))?\s*$",
         text, re.MULTILINE
     ):
         proto, ip, port_str, user, password = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5) or ""

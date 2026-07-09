@@ -61,7 +61,7 @@ function loadCategory(catName) {
             rows += `<tr>
                 <td><span class="text-accent cursor-copy" onclick="copyText('${escJs(item.ip)}')" title="点击复制">${esc(item.ip)}</span></td>
                 <td>${esc(item.hostname || '')}</td>
-                <td>${esc(item.os || '')}</td>
+                <td>${esc(item.os_version || '')}</td>
                 <td><button class="btn btn-outline btn-sm" onclick="copyText('${escJs(item.ip)}')">复制IP</button></td>
             </tr>`;
         } else {

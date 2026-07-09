@@ -17,6 +17,10 @@ def create_app(config_class=Config):
     login_manager.init_app(app)
     migrate.init_app(app, db)
 
+    # 自动创建数据库表（无迁移时直接建表）
+    with app.app_context():
+        db.create_all()
+
     # 注册用户加载器
     from fscan_parse.models.user import User
 
