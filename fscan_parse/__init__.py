@@ -7,28 +7,35 @@ def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
-    # 确保 instance 目录存在
     import os
     os.makedirs(os.path.join(app.instance_path), exist_ok=True)
 
-    # 初始化扩展
+    # 1. 初始化扩展
     from fscan_parse.models import db, login_manager, migrate
     db.init_app(app)
     login_manager.init_app(app)
     migrate.init_app(app, db)
 
-    # 自动创建数据库表（无迁移时直接建表）
+    # 2. 导入所有模型（必须在 create_all 之前）
+    from fscan_parse.models.user import User
+    from fscan_parse.models.project import Project
+    from fscan_parse.models.upload import Upload
+    from fscan_parse.models.scan_result import ScanResult
+
+    # 3. 自动建表 + 创建默认管理员
     with app.app_context():
         db.create_all()
+        _ensure_admin(app)
 
-    # 注册用户加载器
-    from fscan_parse.models.user import User
-
+    # 4. 用户加载器（旧cookie指向不存在的用户时返回None，触发重新登录）
     @login_manager.user_loader
     def load_user(user_id):
-        return db.session.get(User, int(user_id))
+        try:
+            return db.session.get(User, int(user_id))
+        except Exception:
+            return None
 
-    # 注册蓝图
+    # 5. 注册蓝图
     from fscan_parse.auth import bp as auth_bp
     app.register_blueprint(auth_bp, url_prefix="/auth")
 
@@ -38,7 +45,7 @@ def create_app(config_class=Config):
     from fscan_parse.admin import bp as admin_bp
     app.register_blueprint(admin_bp, url_prefix="/admin")
 
-    # 根路由
+    # 6. 根路由
     @app.route("/")
     def index():
         from flask import redirect, url_for
@@ -47,26 +54,21 @@ def create_app(config_class=Config):
             return redirect(url_for("projects.list_projects"))
         return redirect(url_for("auth.login"))
 
-    # 命令行：创建管理员
-    @app.cli.command("init-admin")
-    def init_admin():
-        """初始化管理员账户 admin / admin123"""
-        from fscan_parse.models.user import User
-        from werkzeug.security import generate_password_hash
-
-        with app.app_context():
-            db.create_all()
-            admin = db.session.get(User, 1)
-            if not admin:
-                admin = User(
-                    username="admin",
-                    password_hash=generate_password_hash("admin123"),
-                    role="admin",
-                )
-                db.session.add(admin)
-                db.session.commit()
-                print("管理员已创建: admin / admin123")
-            else:
-                print("管理员已存在")
-
     return app
+
+
+def _ensure_admin(app):
+    """首次启动自动创建管理员 admin / admin123"""
+    from fscan_parse.models.user import User
+    from werkzeug.security import generate_password_hash
+
+    if User.query.filter_by(username="admin").first():
+        return
+    admin = User(
+        username="admin",
+        password_hash=generate_password_hash("admin123"),
+        role="admin",
+    )
+    from fscan_parse.models import db
+    db.session.add(admin)
+    db.session.commit()
