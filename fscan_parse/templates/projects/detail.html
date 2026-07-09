@@ -2,60 +2,67 @@
 {% block title %}{{ project.name }} - Fscan Parse{% endblock %}
 {% block content %}
 <div class="container">
+    <!-- 返回按钮 -->
+    <div class="mb-4">
+        <a href="{{ url_for('projects.list_projects') }}" class="back-link">
+            <span class="arrow">←</span> 返回项目列表
+        </a>
+    </div>
+
     <div class="page-header">
         <div>
             <h1>📁 {{ project.name }}</h1>
-            {% if project.description %}<p class="text-muted text-sm">{{ project.description }}</p>{% endif %}
+            {% if project.description %}<p class="text-muted text-sm mt-2">{{ project.description }}</p>{% endif %}
         </div>
         <div class="flex gap-2">
-            <form method="POST" action="{{ url_for('projects.delete_project', project_id=project.id) }}" onsubmit="return confirm('确定删除此项目？所有数据将被永久删除。')">
-                <button type="submit" class="btn btn-danger btn-sm">删除</button>
+            <a href="{{ url_for('projects.upload', project_id=project.id) }}" class="btn btn-primary">📤 上传数据</a>
+            <form method="POST" action="{{ url_for('projects.delete_project', project_id=project.id) }}" onsubmit="return confirm('确定删除此项目？所有数据将被永久删除。')" style="display:inline;">
+                <button type="submit" class="btn btn-outline btn-sm" style="color:var(--red);border-color:var(--red);">🗑 删除</button>
             </form>
         </div>
     </div>
 
-    <!-- 统计 -->
+    <!-- 统计卡片 -->
     <div class="stats-row">
         <div class="stat-item">
+            <div class="stat-icon">📊</div>
             <div class="stat-num">{{ total_results }}</div>
             <div class="stat-label">总结果数</div>
         </div>
         <div class="stat-item">
+            <div class="stat-icon">🖥️</div>
             <div class="stat-num">{{ total_hosts }}</div>
             <div class="stat-label">独立主机</div>
         </div>
         <div class="stat-item">
+            <div class="stat-icon">📤</div>
             <div class="stat-num">{{ upload_count }}</div>
             <div class="stat-label">上传次数</div>
         </div>
         <div class="stat-item">
+            <div class="stat-icon">🏷️</div>
             <div class="stat-num">{{ categories|length }}</div>
-            <div class="stat-label">分类数</div>
+            <div class="stat-label">数据分类</div>
         </div>
     </div>
 
-    <!-- 操作区 -->
-    <div class="card mt-4">
-        <div class="card-header">选择查看模式</div>
-        <p class="text-muted text-sm mb-4">项目已包含 <strong>{{ total_results }}</strong> 条扫描结果，共 <strong>{{ categories|length }}</strong> 个分类</p>
+    <!-- 模式选择 -->
+    <div class="card">
+        <div class="card-header">🔍 选择查看模式</div>
+        <p class="text-muted text-sm mb-4">项目已解析 <strong style="color:var(--accent);">{{ total_results }}</strong> 条结果，共 <strong style="color:var(--accent);">{{ categories|length }}</strong> 个分类</p>
 
         <div class="mode-cards">
             <a href="{{ url_for('projects.dashboard', project_id=project.id) }}" class="mode-card">
-                <div class="mode-icon">🧩</div>
-                <h3>模式一：控制面板</h3>
-                <p>全屏分类卡片网格，一览所有数据。按类别分块显示，支持滚动浏览。</p>
+                <span class="mode-icon">🧩</span>
+                <h3>模式一 · 控制面板</h3>
+                <p>分类卡片网格布局，按漏洞/凭据/信息分色块展示。点击 IP/URL 直接复制。</p>
             </a>
             <a href="{{ url_for('projects.explorer', project_id=project.id) }}" class="mode-card">
-                <div class="mode-icon">📂</div>
-                <h3>模式二：资源管理器</h3>
-                <p>左侧导航栏动态分类，点击切换查看详情。支持复制IP、一键复制全部、前往网站。</p>
+                <span class="mode-icon">📂</span>
+                <h3>模式二 · 资源管理器</h3>
+                <p>左侧动态导航栏，点击分类切换数据表格。一键复制全部 IP，网站可直接前往。</p>
             </a>
         </div>
-    </div>
-
-    <!-- 上传按钮 -->
-    <div class="mt-6">
-        <a href="{{ url_for('projects.upload', project_id=project.id) }}" class="btn btn-primary">📤 上传扫描结果</a>
     </div>
 </div>
 {% endblock %}

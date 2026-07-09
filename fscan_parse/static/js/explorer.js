@@ -10,7 +10,7 @@ function loadCategory(catName) {
         el.classList.toggle('active', el.dataset.category === catName);
     });
 
-    const main = document.getElementById('explorer-main');
+    const main = document.getElementById('explorer-content');
 
     if (!data || data.length === 0) {
         main.innerHTML = `<div class="empty-state"><h3>无数据</h3></div>`;

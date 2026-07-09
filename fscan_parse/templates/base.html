@@ -12,16 +12,18 @@
 {% if current_user.is_authenticated %}
 <nav class="navbar">
     <div class="flex items-center gap-4">
-        <a href="{{ url_for('projects.list_projects') }}" class="navbar-brand">🔍 Fscan Parse</a>
+        <a href="{{ url_for('projects.list_projects') }}" class="navbar-brand">
+            <span style="font-size:1.2em;">⚡</span> Fscan Parse
+        </a>
         <ul class="navbar-nav">
-            <li><a href="{{ url_for('projects.list_projects') }}" {% if request.endpoint and 'projects' in request.endpoint %}class="active"{% endif %}>项目</a></li>
+            <li><a href="{{ url_for('projects.list_projects') }}" {% if request.endpoint and 'projects' in request.endpoint %}class="active"{% endif %}>📁 项目</a></li>
             {% if current_user.is_admin %}
-            <li><a href="{{ url_for('admin.user_list') }}" {% if request.endpoint and 'admin' in request.endpoint %}class="active"{% endif %}>管理</a></li>
+            <li><a href="{{ url_for('admin.user_list') }}" {% if request.endpoint and 'admin' in request.endpoint %}class="active"{% endif %}>⚙️ 管理</a></li>
             {% endif %}
         </ul>
     </div>
     <div class="nav-user">
-        <span class="username">{{ current_user.username }} {% if current_user.is_admin %}<span class="text-accent">[管理]</span>{% endif %}</span>
+        <span class="username">{{ current_user.username }} {% if current_user.is_admin %}<span style="color:var(--accent);">· 管理员</span>{% endif %}</span>
         <a href="{{ url_for('auth.logout') }}" class="btn-outline btn-sm" style="text-decoration:none;">退出</a>
     </div>
 </nav>

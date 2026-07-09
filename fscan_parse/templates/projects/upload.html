@@ -1,36 +1,37 @@
 {% extends "base.html" %}
 {% block title %}上传 - {{ project.name }}{% endblock %}
 {% block content %}
-<div class="container" style="max-width:800px;margin-top:24px;">
-    <div class="page-header">
-        <h1>📤 上传扫描结果</h1>
-        <a href="{{ url_for('projects.project_detail', project_id=project.id) }}" class="btn btn-outline">← 返回项目</a>
+<div class="container" style="max-width:800px;">
+    <div class="mb-4">
+        <a href="{{ url_for('projects.project_detail', project_id=project.id) }}" class="back-link">
+            <span class="arrow">←</span> 返回项目
+        </a>
     </div>
 
-    <p class="text-muted mb-4">项目：<strong>{{ project.name }}</strong> | 支持 .txt 文件拖拽上传或直接粘贴文本</p>
+    <div class="page-header">
+        <div>
+            <h1>📤 上传扫描结果</h1>
+            <p class="text-muted text-sm mt-2">项目：<strong>{{ project.name }}</strong> · 支持 .txt 文件拖拽上传或直接粘贴文本</p>
+        </div>
+    </div>
 
-    <!-- 拖拽上传 -->
     <form id="upload-form" method="POST" enctype="multipart/form-data">
         <div class="drop-zone" id="drop-zone">
             <div class="drop-zone-icon">📂</div>
             <div class="drop-zone-text">拖拽文件到此处 或 点击选择</div>
-            <div class="drop-zone-hint">支持 .txt 文件，可多选</div>
+            <div class="drop-zone-hint">支持 .txt 文件，可多选 · 重复内容自动跳过</div>
             <input type="file" name="files" id="file-input" multiple accept=".txt,.log,.text" style="display:none;">
         </div>
         <ul class="file-list" id="file-list"></ul>
 
-        <!-- 或粘贴文本 -->
         <div class="card mt-4">
-            <div class="card-header flex justify-between items-center">
-                <span>📝 或直接粘贴扫描文本</span>
-                <span class="text-muted text-sm">优先级：文件上传 > 粘贴文本</span>
-            </div>
-            <textarea name="paste_text" id="paste-text" class="form-control" rows="12" placeholder="在此粘贴 fscan 扫描结果文本..." style="font-family:monospace;font-size:0.85em;"></textarea>
+            <div class="card-header">📝 或直接粘贴扫描文本</div>
+            <textarea name="paste_text" id="paste-text" class="form-control" rows="14" placeholder="在此粘贴 fscan 扫描结果文本...&#10;&#10;示例：&#10;192.168.5.26:445 open&#10;[*] 192.168.5.26  WORKGROUP\MDC-2  Windows Server 2012&#10;[+] 192.168.5.11  MS17-010  (Windows Server 2008 R2)"></textarea>
         </div>
 
-        <div class="mt-4 flex gap-2">
+        <div class="mt-4 flex items-center gap-4">
             <button type="submit" class="btn btn-primary" id="submit-btn">🔍 解析并保存</button>
-            <span class="text-muted text-sm flex items-center">重复文件将自动跳过</span>
+            <span class="text-muted text-sm">文件优先 · 重复内容自动跳过 · 新数据自动合并</span>
         </div>
     </form>
 </div>
