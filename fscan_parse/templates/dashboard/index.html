@@ -78,10 +78,14 @@
 
                 {% elif 'cred' in cat_name %}
                 <div class="dash-item">
-                    <span class="dash-ip" onclick="dashCopy('{{ item.ip }}')" title="点击复制 IP">{{ item.ip }}</span>
-                    <span class="dash-port"> :{{ item.port }}</span>
-                    &nbsp;<span class="dash-cred-user">{{ item.username }}</span>
-                    {% if item.password %}<span class="dash-cred-pass"> :{{ item.password }}</span>{% endif %}
+                    <div>
+                        <span class="dash-ip" onclick="dashCopy('{{ item.ip }}')" title="点击复制 IP">{{ item.ip }}</span>
+                        <span class="dash-port">:{{ item.port }}</span>
+                    </div>
+                    <div class="dash-meta">
+                        <span class="dash-cred-user">{{ item.username }}</span>
+                        {% if item.password %}<span class="dash-cred-pass">: {{ item.password }}</span>{% else %}<span class="text-muted" style="font-size:0.85em;">（空密码）</span>{% endif %}
+                    </div>
                 </div>
 
                 {% else %}

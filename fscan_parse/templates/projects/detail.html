@@ -17,7 +17,7 @@
         <div class="flex gap-2">
             <a href="{{ url_for('projects.upload', project_id=project.id) }}" class="btn btn-primary">📤 上传数据</a>
             <form method="POST" action="{{ url_for('projects.delete_project', project_id=project.id) }}" onsubmit="return confirm('确定删除此项目？所有数据将被永久删除。')" style="display:inline;">
-                <button type="submit" class="btn btn-outline btn-sm" style="color:var(--red);border-color:var(--red);">🗑 删除</button>
+                <button type="submit" class="btn btn-outline" style="color:var(--red);border-color:var(--red);">🗑 删除</button>
             </form>
         </div>
     </div>
@@ -64,5 +64,14 @@
             </a>
         </div>
     </div>
+
+    <!-- 数据存储说明 -->
+    <div class="card mt-4" style="border-color:rgba(88,166,255,0.2);background:rgba(88,166,255,0.02);">
+        <div class="flex items-center gap-4" style="font-size:0.85em;">
+            <span style="font-size:1.3em;">💾</span>
+            <span class="text-muted">所有上传文件和解析结果已保存到 <code style="color:var(--accent);">instance/app.db</code>（SQLite 数据库），重启/关机不会丢失。备份只需复制这个文件。</span>
+        </div>
+    </div>
+
 </div>
 {% endblock %}

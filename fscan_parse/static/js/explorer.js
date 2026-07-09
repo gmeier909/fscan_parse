@@ -43,11 +43,12 @@ function loadCategory(catName) {
                 <td><button class="btn btn-outline btn-sm" onclick="copyText('${escJs(item.ip + ':' + item.port)}')">复制</button></td>
             </tr>`;
         } else if (isCred) {
+            const pwdDisplay = item.password ? esc(item.password) : '<span style="color:var(--text-muted);font-style:italic;">（空密码）</span>';
             rows += `<tr>
-                <td><span class="text-accent cursor-copy" onclick="copyText('${escJs(item.ip)}')" title="点击复制">${esc(item.ip)}</span></td>
+                <td><span class="text-accent" style="cursor:pointer;" onclick="copyText('${escJs(item.ip)}')" title="点击复制">${esc(item.ip)}</span></td>
                 <td>${item.port || ''}</td>
                 <td>${esc(item.username || '')}</td>
-                <td style="color:var(--yellow);">${esc(item.password || '')}</td>
+                <td>${pwdDisplay}</td>
                 <td><button class="btn btn-outline btn-sm" onclick="copyText('${escJs(item.ip + ':' + (item.port || ''))}')">复制IP</button></td>
             </tr>`;
         } else if (isNetInfo) {
