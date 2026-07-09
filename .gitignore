@@ -3,3 +3,9 @@ __pycache__/
 *.pyo
 instance/
 .pytest_cache/
+
+# 本地文件不上传
+.claude/
+CLAUDE.md
+result.txt
+init.ps1
