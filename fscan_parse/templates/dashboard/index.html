@@ -5,7 +5,7 @@
     <div class="flex justify-between items-center mb-4" style="padding:0 24px;">
         <div>
             <h1 style="font-size:1.4em;">🧩 {{ project.name }} — 控制面板</h1>
-            <p class="text-muted text-sm">{{ total_results }} 条结果 · {{ categories|length }} 个分类</p>
+            <p class="text-muted text-sm">{{ total_results }} 条结果 · {{ categories|length }} 个分类 · 点击 IP/URL 可复制</p>
         </div>
         <div class="flex gap-2">
             <a href="{{ url_for('projects.explorer', project_id=project.id) }}" class="btn btn-outline btn-sm">切换到模式二</a>
@@ -18,7 +18,7 @@
         {% for cat_name, cat_data in categories.items() %}
         {% set color_class = cat_colors.get(cat_name, 'card-blue') %}
         <div class="category-card {{ color_class }}">
-            <div class="category-card-header" onclick="this.parentElement.classList.toggle('collapsed')">
+            <div class="category-card-header">
                 <h3>
                     {% if cat_name == 'open_port' %}🔌 开放端口
                     {% elif cat_name == 'ms17_010' %}💀 MS17-010
@@ -35,28 +35,52 @@
             </div>
             <div class="category-card-body">
                 {% for item in cat_data %}
-                <div class="item-row">
-                    {% if cat_name == 'open_port' %}
-                    <span class="text-accent">{{ item.ip }}</span>
-                    <span>:{{ item.port }}</span>
-                    {% elif cat_name == 'web_title' %}
-                    <span class="text-accent text-sm" style="word-break:break-all;">{{ item.url }}</span>
-                    <span class="text-muted text-sm">{{ item.title or '无标题' }}</span>
-                    {% elif cat_name == 'net_info' %}
-                    <span class="text-accent">{{ item.ip }}</span>
-                    <span class="text-muted text-sm">{{ item.interfaces|join(', ') }}</span>
-                    {% elif cat_name == 'host_info' %}
-                    <span class="text-accent">{{ item.ip }}</span>
-                    <span>{{ item.hostname }}</span>
-                    <span class="text-muted text-sm">{{ item.os }}</span>
-                    {% elif 'cred' in cat_name %}
-                    <span class="text-accent">{{ item.ip }}</span>
-                    <span>{{ item.username }}:{{ item.password }}</span>
-                    {% else %}
-                    <span class="text-accent">{{ item.ip }}</span>
-                    <span class="text-muted text-sm">{{ item.get('desc', item.get('os_version', '')) }}</span>
-                    {% endif %}
+                {% if cat_name == 'open_port' %}
+                <div class="dash-item dash-item-port">
+                    <span class="dash-ip" onclick="dashCopy('{{ item.ip }}')" title="点击复制 IP">{{ item.ip }}</span>
+                    <span class="dash-port" onclick="dashCopy('{{ item.ip }}:{{ item.port }}')" title="点击复制 IP:端口">:{{ item.port }}</span>
                 </div>
+
+                {% elif cat_name == 'web_title' %}
+                <div class="dash-item dash-item-web">
+                    <div class="dash-url" onclick="dashCopy('{{ item.url }}')" title="点击复制 URL">{{ item.url }}</div>
+                    <div class="dash-meta">
+                        <span class="dash-code">{{ item.code }}</span>
+                        {% if item.title %}<span class="dash-title">「{{ item.title }}」</span>{% endif %}
+                        <span class="dash-len text-muted">{{ item.len }}B</span>
+                        <a href="{{ item.url }}" target="_blank" class="dash-visit" onclick="event.stopPropagation()">前往 →</a>
+                    </div>
+                </div>
+
+                {% elif cat_name == 'host_info' %}
+                <div class="dash-item dash-item-host">
+                    <span class="dash-ip" onclick="dashCopy('{{ item.ip }}')" title="点击复制 IP">{{ item.ip }}</span>
+                    <span class="dash-hostname">{{ item.hostname }}</span>
+                    <span class="dash-os text-muted">{{ item.os }}</span>
+                </div>
+
+                {% elif cat_name == 'net_info' %}
+                <div class="dash-item dash-item-net">
+                    <span class="dash-ip" onclick="dashCopy('{{ item.ip }}')" title="点击复制 IP">{{ item.ip }}</span>
+                    <div class="dash-ifaces text-muted">{{ item.interfaces|join(' / ') }}</div>
+                </div>
+
+                {% elif 'cred' in cat_name %}
+                <div class="dash-item dash-item-cred">
+                    <span class="dash-ip" onclick="dashCopy('{{ item.ip }}')" title="点击复制 IP">{{ item.ip }}</span>
+                    <span class="dash-port">:{{ item.port }}</span>
+                    <span class="dash-cred-user">{{ item.username }}</span>
+                    {% if item.password %}<span class="dash-cred-pass">:{{ item.password }}</span>{% endif %}
+                </div>
+
+                {% else %}
+                <div class="dash-item dash-item-vuln">
+                    <span class="dash-ip" onclick="dashCopy('{{ item.ip }}')" title="点击复制 IP">{{ item.ip }}</span>
+                    {% if item.os_version %}<span class="dash-detail text-muted">{{ item.os_version }}</span>{% endif %}
+                    {% if item.desc %}<span class="dash-detail text-muted">{{ item.desc }}</span>{% endif %}
+                    {% if item.cve %}<span class="dash-detail text-muted">{{ item.cve }}</span>{% endif %}
+                </div>
+                {% endif %}
                 {% endfor %}
             </div>
         </div>
@@ -71,4 +95,21 @@
     </div>
     {% endif %}
 </div>
+
+<div id="dash-toast" class="copy-toast" style="display:none;"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function dashCopy(text) {
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => {
+        const t = document.getElementById('dash-toast');
+        t.textContent = '已复制: ' + (text.length > 50 ? text.substring(0,50)+'…' : text);
+        t.style.display = 'block';
+        clearTimeout(t._timeout);
+        t._timeout = setTimeout(() => { t.style.display = 'none'; }, 1500);
+    }).catch(() => {});
+}
+</script>
 {% endblock %}
