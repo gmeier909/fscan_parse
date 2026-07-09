@@ -2,7 +2,7 @@ import json
 import hashlib
 
 from flask import (
-    Blueprint, jsonify, render_template, request, redirect, url_for, flash, abort
+    Blueprint, render_template, request, redirect, url_for, flash, abort, jsonify
 )
 from flask_login import login_required, current_user
 

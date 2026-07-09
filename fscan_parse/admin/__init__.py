@@ -1,5 +1,3 @@
-from flask import Blueprint
+from fscan_parse.admin.routes import bp
 
-bp = Blueprint("admin", __name__)
-
-from fscan_parse.admin import routes  # noqa: E402,F401
+__all__ = ["bp"]

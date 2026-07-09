@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "f1",
+    "name": "Flask Web应用骨架",
+    "status": "passing",
+    "description": "Flask + SQLite + Flask-Login + 用户认证 + RBAC权限"
+  },
+  {
+    "id": "f2",
+    "name": "fscan解析器",
+    "status": "passing",
+    "description": "支持开放端口、MS17-010、DoublePulsar、SmbGhost、WebTitle、主机信息、NetInfo、凭据解析"
+  },
+  {
+    "id": "f3",
+    "name": "项目管理+上传",
+    "status": "passing",
+    "description": "项目CRUD、拖拽上传、粘贴文本、SHA-256去重、多文件合并"
+  },
+  {
+    "id": "f4",
+    "name": "视图模式一：控制面板",
+    "status": "passing",
+    "description": "分类卡片网格布局，颜色编码，可滚动浏览"
+  },
+  {
+    "id": "f5",
+    "name": "视图模式二：资源管理器",
+    "status": "passing",
+    "description": "左侧动态导航栏、一键复制IP、前往URL按钮"
+  },
+  {
+    "id": "f6",
+    "name": "管理后台",
+    "status": "passing",
+    "description": "用户增删改查、查看所有项目"
+  }
+]
